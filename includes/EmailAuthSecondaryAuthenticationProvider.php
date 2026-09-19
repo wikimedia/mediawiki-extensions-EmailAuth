@@ -8,14 +8,16 @@ use MediaWiki\Auth\AbstractSecondaryAuthenticationProvider;
 use MediaWiki\Auth\AuthenticationRequest;
 use MediaWiki\Auth\AuthenticationResponse;
 use MediaWiki\Auth\ElevatedSecurityAuthenticationRequest;
+use MediaWiki\Config\Config;
+use MediaWiki\Config\ConfigFactory;
 use MediaWiki\Context\RequestContext;
 use MediaWiki\Deferred\DeferredUpdates;
+use MediaWiki\HookContainer\HookContainer;
 use MediaWiki\Html\Html;
 use MediaWiki\Html\TemplateParser;
 use MediaWiki\Language\FormatterFactory;
 use MediaWiki\Logger\LoggerFactory;
 use MediaWiki\MainConfigNames;
-use MediaWiki\MediaWikiServices;
 use MediaWiki\Message\Message;
 use MediaWiki\User\User;
 use MediaWiki\User\UserIdentityValue;
@@ -25,10 +27,15 @@ class EmailAuthSecondaryAuthenticationProvider extends AbstractSecondaryAuthenti
 	/** Fail the login attempt after this many retries */
 	private const RETRIES = 3;
 
+	private readonly Config $emailauthConfig;
+
 	public function __construct(
 		private readonly FormatterFactory $formatterFactory,
 		private readonly EmailAuthCheckUserLogger $checkUserLogger,
+		ConfigFactory $configFactory,
+		private readonly HookContainer $hookContainer,
 	) {
+		$this->emailauthConfig = $configFactory->makeConfig( 'emailauth' );
 	}
 
 	/** @inheritDoc */
@@ -261,7 +268,7 @@ class EmailAuthSecondaryAuthenticationProvider extends AbstractSecondaryAuthenti
 		$body = $templateParser->processTemplate( 'email-text', $templateData );
 		$bodyHtml = $templateParser->processTemplate( 'email-html', $templateData );
 
-		MediaWikiServices::getInstance()->getHookContainer()->run(
+		$this->hookContainer->run(
 			'EmailAuthRequireToken',
 			[ $user, &$verificationRequired, &$formMessage, &$subject, &$body, &$bodyHtml ]
 		);
@@ -321,8 +328,7 @@ class EmailAuthSecondaryAuthenticationProvider extends AbstractSecondaryAuthenti
 			return $fallback_domain_mask;
 		}
 
-		$cfg = MediaWikiServices::getInstance()->getConfigFactory()->makeConfig( 'emailauth' );
-		$unmaskedDomains = $cfg->get( 'EmailAuthUnmaskedDomains' );
+		$unmaskedDomains = $this->emailauthConfig->get( 'EmailAuthUnmaskedDomains' );
 
 		if ( is_array( $unmaskedDomains ) && in_array( $domain, $unmaskedDomains ) ) {
 			return $domain;

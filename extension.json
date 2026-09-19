@@ -116,7 +116,9 @@
 				"class": "MediaWiki\\Extension\\EmailAuth\\EmailAuthSecondaryAuthenticationProvider",
 				"services": [
 					"FormatterFactory",
-					"EmailAuth.CheckUserLogger"
+					"EmailAuth.CheckUserLogger",
+					"ConfigFactory",
+					"HookContainer"
 				],
 				"sort": 50
 			}

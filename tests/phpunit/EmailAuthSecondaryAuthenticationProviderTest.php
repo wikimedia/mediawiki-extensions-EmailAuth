@@ -40,12 +40,17 @@ class EmailAuthSecondaryAuthenticationProviderTest extends MediaWikiIntegrationT
 		$this->setTemporaryHook( 'EmailAuthRequireToken', static function () {
 		} );
 
+		$services = $this->getServiceContainer();
+		// Cannot use self::createHookContainer() together with self::setTemporaryHook()
+		$hookContainer = $services->getHookContainer();
 		$this->provider = new EmailAuthSecondaryAuthenticationProvider(
-			$this->getServiceContainer()->getFormatterFactory(),
+			$services->getFormatterFactory(),
 			$this->createNoOpMock(
 				EmailAuthCheckUserLogger::class,
 				[ 'logFailedVerification', 'logSuccessfulVerification' ]
-			)
+			),
+			$services->getConfigFactory(),
+			$hookContainer,
 		);
 
 		$this->logger = $this->getMockBuilder( LoggerInterface::class )->getMockForAbstractClass();
@@ -65,7 +70,7 @@ class EmailAuthSecondaryAuthenticationProviderTest extends MediaWikiIntegrationT
 		$this->provider->init(
 			$this->logger,
 			$this->manager,
-			$this->createHookContainer(),
+			$hookContainer,
 			new HashConfig( [
 				MainConfigNames::ObjectCacheSessionExpiry => 3600,
 				MainConfigNames::RateLimits => [
@@ -219,21 +224,26 @@ class EmailAuthSecondaryAuthenticationProviderTest extends MediaWikiIntegrationT
 	}
 
 	public function testFailedVerificationLogsToCheckUser() {
-		$this->setTemporaryHook( 'EmailAuthRequireToken', static function ( $user, &$verificationRequired ) {
-			$verificationRequired = true;
-		} );
+		$hookContainer = $this->createHookContainer( [
+			'EmailAuthRequireToken' => static function ( $user, &$verificationRequired ) {
+				$verificationRequired = true;
+			}
+		] );
 
 		$checkUserLogger = $this->createMock( EmailAuthCheckUserLogger::class );
 		$checkUserLogger->expects( $this->once() )->method( 'logFailedVerification' );
 
+		$services = $this->getServiceContainer();
 		$provider = new EmailAuthSecondaryAuthenticationProvider(
-			$this->getServiceContainer()->getFormatterFactory(),
-			$checkUserLogger
+			$services->getFormatterFactory(),
+			$checkUserLogger,
+			$services->getConfigFactory(),
+			$hookContainer,
 		);
 		$provider->init(
 			$this->logger,
 			$this->manager,
-			$this->createHookContainer(),
+			$hookContainer,
 			new HashConfig( [ MainConfigNames::ObjectCacheSessionExpiry => 3600 ] ),
 			$this->createNoOpMock( UserNameUtils::class )
 		);
@@ -251,21 +261,26 @@ class EmailAuthSecondaryAuthenticationProviderTest extends MediaWikiIntegrationT
 	}
 
 	public function testSuccessfulVerificationLogsToCheckUser() {
-		$this->setTemporaryHook( 'EmailAuthRequireToken', static function ( $user, &$verificationRequired ) {
-			$verificationRequired = true;
-		} );
+		$hookContainer = $this->createHookContainer( [
+			'EmailAuthRequireToken' => static function ( $user, &$verificationRequired ) {
+				$verificationRequired = true;
+			}
+		] );
 
 		$checkUserLogger = $this->createMock( EmailAuthCheckUserLogger::class );
 		$checkUserLogger->expects( $this->once() )->method( 'logSuccessfulVerification' );
 
+		$services = $this->getServiceContainer();
 		$provider = new EmailAuthSecondaryAuthenticationProvider(
-			$this->getServiceContainer()->getFormatterFactory(),
-			$checkUserLogger
+			$services->getFormatterFactory(),
+			$checkUserLogger,
+			$services->getConfigFactory(),
+			$hookContainer,
 		);
 		$provider->init(
 			$this->logger,
 			$this->manager,
-			$this->createHookContainer(),
+			$hookContainer,
 			new HashConfig( [ MainConfigNames::ObjectCacheSessionExpiry => 3600 ] ),
 			$this->createNoOpMock( UserNameUtils::class )
 		);
