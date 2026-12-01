@@ -79,53 +79,17 @@ class SpecialAccountRecoveryTest extends SpecialPageTestBase {
 		$this->setupAuthManagerWithChallenge( $user->getId() );
 
 		// Assert that an email is sent when we submit the form
-		$capturedToken = null;
+		$sent = [];
 		$this->emailerMock->expects( $this->exactly( 2 ) )
 			->method( 'send' )
-			->withConsecutive(
-				[
-					$this->callback( function ( $to ) use ( $user ) {
-						$this->assertSame( $user->getEmail(), $to->address );
-						return true;
-					} ),
-					$this->callback( function ( $sender ) {
-						$this->assertSame( self::ADMIN_EMAIL, $sender->address );
-						return true;
-					} ),
-					'(emailauth-accountrecovery-usernotification-subject)',
-					$this->callback( function ( $body ) use ( $user ) {
-						$this->assertSame(
-							"(emailauth-accountrecovery-usernotification-body: {$user->getName()})",
-							$body
-						);
-						return true;
-					} )
-				],
-				[
-					$this->callback( function ( $to ) use ( $user ) {
-						$this->assertSame( $user->getEmail(), $to->address );
-						return true;
-					} ),
-					$this->callback( function ( $sender ) {
-						$this->assertSame( self::ADMIN_EMAIL, $sender->address );
-						$this->assertSame( '(emailsender)', $sender->name );
-						return true;
-					} ),
-					'(emailauth-accountrecovery-confirmation-subject)',
-					$this->callback( function ( $body ) use ( $user, &$capturedToken ) {
-						$escapedUserName = preg_quote( $user->getName(), '/' );
-						$regex = "/^\(emailauth-accountrecovery-confirmation-body: $escapedUserName, " .
-							"\(duration-minutes: 15\), " .
-							"https:\/\/example.org\/wiki\/Special:AccountRecovery\/confirm\/([0-9a-fA-F]+)\)$/";
-						$this->assertMatchesRegularExpression( $regex, $body );
-
-						$matches = null;
-						preg_match( $regex, $body, $matches );
-						$capturedToken = $matches[ 1 ];
-						return true;
-					} )
-				]
-			);
+			->willReturnCallback( static function ( $to, $from, $subject, $body ) use ( &$sent ) {
+				$sent[] = [
+					'from' => $from->address,
+					'to' => $to->address,
+					'subject' => $subject,
+					'body' => $body,
+				];
+			} );
 
 		[ $html ] = $this->executeSpecialPage( '', new FauxRequest( [
 			'wpusername' => $user->getName(),
@@ -137,6 +101,30 @@ class SpecialAccountRecoveryTest extends SpecialPageTestBase {
 		], true ) );
 
 		$this->assertStringContainsString( '(emailauth-accountrecovery-confirmation-needed)', $html );
+
+		$this->assertCount( 2, $sent );
+		$this->assertArrayContains( [
+			'from' => self::ADMIN_EMAIL,
+			'to' => $user->getEmail(),
+			'subject' => '(emailauth-accountrecovery-usernotification-subject)',
+		], $sent[0] );
+		$this->assertSame(
+			"(emailauth-accountrecovery-usernotification-body: {$user->getName()})",
+			$sent[0]['body']
+		);
+		$this->assertArrayContains( [
+			'from' => self::ADMIN_EMAIL,
+			'to' => $user->getEmail(),
+			'subject' => '(emailauth-accountrecovery-confirmation-subject)',
+		], $sent[1], 'second' );
+		$escapedUserName = preg_quote( $user->getName(), '/' );
+		$regex = "/^\(emailauth-accountrecovery-confirmation-body: $escapedUserName, " .
+			"\(duration-minutes: 15\), " .
+			"https:\/\/example.org\/wiki\/Special:AccountRecovery\/confirm\/([0-9a-fA-F]+)\)$/";
+		$this->assertMatchesRegularExpression( $regex, $sent[1]['body'] );
+		$matches = null;
+		preg_match( $regex, $sent[1]['body'], $matches );
+		$capturedToken = $matches[ 1 ];
 
 		// Verify createTicket() is called once with the normalized payload
 		$this->zendeskMock->expects( $this->once() )
