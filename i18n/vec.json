@@ -1,0 +1,14 @@
+{
+	"@metadata": {
+		"authors": [
+			"Vajotwo"
+		]
+	},
+	"emailauth-desc": "Verìfega i acesi sospeti tramite email",
+	"emailauth-token-label": "Còdaze de verìfega",
+	"emailauth-token-help": "Token 2FA da doparar na volta soła, mandà tramite email.",
+	"emailauth-login-message": "Te ghè da verifegar el to acesso. Un còdaze de verìfega el xe stà mandà al to indiriso email ($1), inserìsilo cua.",
+	"emailauth-login-failure": "Còdaze de verìfega mìa vàłido!",
+	"emailauth-login-retry-limit": "Masa tentativi fałìi!",
+	"emailauth-throttled": "Masa email richieste! Speta $1 prima de domandar un altro còdaze."
+}
