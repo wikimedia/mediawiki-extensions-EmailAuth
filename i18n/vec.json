@@ -1,0 +1,23 @@
+{
+	"@metadata": {
+		"authors": [
+			"Vajotwo"
+		]
+	},
+	"emailauth-desc": "Verìfega i acesi sospeti tramite email",
+	"emailauth-token-label": "Còdaze de verìfega",
+	"emailauth-token-help": "Token 2FA da doparar na volta soła, mandà tramite email.",
+	"emailauth-email-subject": "El to còdaze de verìfega de l'acesso a $1",
+	"emailauth-email-body-intro": "$1, par che te si drio provar a far l'acesso da un novo dispositivo so $2.",
+	"emailauth-email-body-code-text": "El to còdaze de verìfega el xe:",
+	"emailauth-email-body-warning": "Sto còdaze el xe nesesario par acèdar a ła to utensa. El scadarà in $1. Par ła to sicuresa, no condivìdarlo co nisun.",
+	"emailauth-email-body-attack-heading": "Se no te si stà ti:",
+	"emailauth-email-body-attack-p1": "Sta email ła xe stada mandada parché cualchedun el ga provà a far l'acesso a ła to utensa. El tentativo de acesso el ga includesto el nome e ła password coreti de ła to utensa.",
+	"emailauth-email-body-attack-p2": "Se no te si stà ti, te dovarìsi canbiar subito ła password.",
+	"emailauth-email-body-help-text": "Par altre informasion, varda $1",
+	"emailauth-login-message": "Te ghè da verifegar el to acesso. Un còdaze de verìfega el xe stà mandà al to indiriso email ($1), inserìsilo cua.",
+	"emailauth-login-help": "Contata i [[{{int:grouppage-sysop}}|aminixtradori del sito]] se no te ghè pì acesso a l'indiriso email de ła to utensa. ([[mw:Special:MyLanguage/Help:Extension:EmailAuth|altre informasion]])",
+	"emailauth-login-failure": "Còdaze de verìfega mìa vàłido!",
+	"emailauth-login-retry-limit": "Masa tentativi fałìi!",
+	"emailauth-throttled": "Masa email richieste! Speta $1 prima de domandar un altro còdaze."
+}
