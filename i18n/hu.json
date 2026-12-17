@@ -1,0 +1,23 @@
+{
+	"@metadata": {
+		"authors": [
+			"Dj"
+		]
+	},
+	"emailauth-desc": "A gyanús bejelentkezéseket e-mailes ellenőrzéssel erősíti meg",
+	"emailauth-token-label": "Ellenőrző kód",
+	"emailauth-token-help": "E-mailben küldött, egyszer használatos kétlépcsős hitelesítési kód.",
+	"emailauth-email-subject": "Bejelentkezési ellenőrző kódod a(z) $1 webhelyen",
+	"emailauth-email-body-intro": "$1, úgy tűnik, új eszközről próbálsz bejelentkezni a(z) $2 webhelyre.",
+	"emailauth-email-body-code-text": "Az ellenőrző kódod:",
+	"emailauth-email-body-warning": "A kód szükséges a fiókodba való bejelentkezéshez. $1 múlva lejár. A biztonságod érdekében ne oszd meg senkivel.",
+	"emailauth-email-body-attack-heading": "Ha nem te voltál:",
+	"emailauth-email-body-attack-p1": "Ezt az e-mailt azért küldtük, mert valaki megpróbált bejelentkezni a fiókodba. A bejelentkezési kísérlet során a helyes felhasználónevedet és jelszavadat adta meg.",
+	"emailauth-email-body-attack-p2": "Ha nem te próbáltál bejelentkezni, azonnal változtasd meg a jelszavadat.",
+	"emailauth-email-body-help-text": "További információk: $1",
+	"emailauth-login-message": "A bejelentkezésedet ellenőrizned kell. Az ellenőrző kódot elküldtük az e-mail-címedre ($1). Írd be ide a kapott kódot.",
+	"emailauth-login-help": "Ha már nem férsz hozzá a fiókodhoz tartozó e-mail-címhez, fordulj a [[{{int:grouppage-sysop}}|wiki adminisztrátoraihoz]]. ([[mw:Special:MyLanguage/Help:Extension:EmailAuth|További információk]])",
+	"emailauth-login-failure": "Érvénytelen ellenőrző kód!",
+	"emailauth-login-retry-limit": "Túl sok sikertelen próbálkozás!",
+	"emailauth-throttled": "Túl sok e-mailt kértél! Újabb ellenőrző kódot $1 múlva kérhetsz."
+}
