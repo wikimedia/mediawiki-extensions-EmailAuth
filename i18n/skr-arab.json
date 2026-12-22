@@ -1,0 +1,14 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"emailauth-desc": "مشکوک لاگ ان ای میل نال تصدیق کریندے",
+	"emailauth-token-label": "تصدیقی کوڈ",
+	"emailauth-token-help": "ای میل نال بھیجیا ڳیا ہک واری آلا 2FA ٹوکن۔",
+	"emailauth-login-message": "تہاکوں اپݨا لاگ ان تصدیق کرݨا پوسی۔ تصدیقی کوڈ تہاڈے ای میل پتے ($1) تے بھیجیا ڳیا ہے، مہربانی کر تے او کوڈ اتھاں درج کرو۔",
+	"emailauth-login-failure": "غلط تصدیقی کوڈ!",
+	"emailauth-login-retry-limit": "ٻہوں زیادہ ناکامیاں!",
+	"emailauth-throttled": "ٻہوں زیادہ ای میل منڳے ڳئے ہن! ٻیا کوڈ منڳݨ توں پہلے مہربانی کر کے $1 انتظار کرو۔"
+}

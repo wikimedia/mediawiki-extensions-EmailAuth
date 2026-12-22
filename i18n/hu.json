@@ -1,0 +1,14 @@
+{
+	"@metadata": {
+		"authors": [
+			"Dj"
+		]
+	},
+	"emailauth-desc": "A gyanús bejelentkezéseket e-mailes ellenőrzéssel erősíti meg",
+	"emailauth-token-label": "Ellenőrző kód",
+	"emailauth-token-help": "E-mailben küldött, egyszer használatos kétlépcsős hitelesítési kód.",
+	"emailauth-login-message": "A bejelentkezésedet ellenőrizned kell. Az ellenőrző kódot elküldtük az e-mail-címedre ($1). Írd be ide a kapott kódot.",
+	"emailauth-login-failure": "Érvénytelen ellenőrző kód!",
+	"emailauth-login-retry-limit": "Túl sok sikertelen próbálkozás!",
+	"emailauth-throttled": "Túl sok e-mailt kértél! Újabb ellenőrző kódot $1 múlva kérhetsz."
+}
