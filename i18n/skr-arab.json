@@ -1,0 +1,23 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"emailauth-desc": "مشکوک لاگ ان ای میل نال تصدیق کریندے",
+	"emailauth-token-label": "تصدیقی کوڈ",
+	"emailauth-token-help": "ای میل نال بھیجیا ڳیا ہک واری آلا 2FA ٹوکن۔",
+	"emailauth-email-subject": "تہاڈا $1 لاگ ان تصدیقی کوڈ",
+	"emailauth-email-body-intro": "$1، لڳدے تسیں $2 تے نویں ڈیوائس توں لاگ ان کرݨ دی کوشش کریندے پئے ہو۔",
+	"emailauth-email-body-code-text": "تہاڈا تصدیقی کوڈ ہے:",
+	"emailauth-email-body-warning": "ایہ کوڈ تہاڈے کھاتے تئیں پڄݨ کیتے لوڑ ہے۔ ایہ $1 وچ ختم تھی ویسی۔ اپݨی حفاظت کیتے، ایہنوں کہیں نال سانجھا نہ کرو۔",
+	"emailauth-email-body-attack-heading": "جے ایہ تسیں نہ ہاوے تاں:",
+	"emailauth-email-body-attack-p1": "ایہ ای میل ایں کیتے بھیجی ڳئی جو کہیں تہاڈے کھاتے وچ لاگ ان کرݨ دی کوشش کیتی۔ لاگ ان کوشش وچ تہاڈا درست کھاتہ ناں تے پاس ورڈ شامل ہا۔",
+	"emailauth-email-body-attack-p2": "جے ایہ تسیں نہ ہاوے تاں تہاکوں ہݨ اپݨا پاس ورڈ بدل گھنݨا چاہیدا ہے۔",
+	"emailauth-email-body-help-text": "ودھ معلومات کیتے، $1 ݙیکھو",
+	"emailauth-login-message": "تہاکوں اپݨا لاگ ان تصدیق کرݨا پوسی۔ تصدیقی کوڈ تہاڈے ای میل پتے ($1) تے بھیجیا ڳیا ہے، مہربانی کر تے او کوڈ اتھاں درج کرو۔",
+	"emailauth-login-help": "جے تہاڈی اپݨے کھاتے دے ای میل پتے تئیں رسائی کائنی رہی تاں [[{{int:grouppage-sysop}}|سائٹ منتظماں]] نال رابطہ کرو۔ ([[mw:Special:MyLanguage/Help:Extension:EmailAuth|ودھ معلومات]])",
+	"emailauth-login-failure": "غلط تصدیقی کوڈ!",
+	"emailauth-login-retry-limit": "ٻہوں زیادہ ناکامیاں!",
+	"emailauth-throttled": "ٻہوں زیادہ ای میل منڳے ڳئے ہن! ٻیا کوڈ منڳݨ توں پہلے مہربانی کر کے $1 انتظار کرو۔"
+}
