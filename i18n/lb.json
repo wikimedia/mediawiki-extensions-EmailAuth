@@ -20,6 +20,7 @@
 	"emailauth-login-failure": "Ongültege Verifikatiounscode!",
 	"emailauth-login-retry-limit": "Ze vill dacks e falsche Code aginn!",
 	"emailauth-accountrecovery-username-label": "Benotzernumm",
+	"emailauth-accountrecovery-description-label": "Zousätzlech Kommentaren",
 	"emailauth-accountrecovery-invalid-email": "Gitt wgl. eng gülteg E-Mail-Adress an.",
 	"emailauth-accountrecovery-error-invalid-data": "D'Informatiounen, déi Dir uginn hutt, konnten net verschafft ginn. Iwwerpréift wgl. nach eng Kéier Är Angaben a probéiert dann nach eng Kéier.",
 	"emailauth-accountrecovery-error-badtoken": "Ongültege Confirmatiounslink.\nDe Link ass méiglecherweis ofgelaf."
